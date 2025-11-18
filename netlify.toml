@@ -1,0 +1,10 @@
+[build]
+  command = "pnpm run build"
+  publish = ".next"
+  functions = ".netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20.10.0"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

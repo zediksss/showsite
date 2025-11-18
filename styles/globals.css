@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Replaced all OKLCH colors with RGB equivalents for old browser compatibility */
+  --background: 255 255 255;
+  --foreground: 37 37 37;
+  --card: 255 255 255;
+  --card-foreground: 37 37 37;
+  --popover: 255 255 255;
+  --popover-foreground: 37 37 37;
+  --primary: 52 52 52;
+  --primary-foreground: 251 251 251;
+  --secondary: 247 247 247;
+  --secondary-foreground: 52 52 52;
+  --muted: 247 247 247;
+  --muted-foreground: 142 142 142;
+  --accent: 247 247 247;
+  --accent-foreground: 52 52 52;
+  --destructive: 147 51 51;
+  --destructive-foreground: 147 51 51;
+  --border: 235 235 235;
+  --input: 235 235 235;
+  --ring: 180 180 180;
+  --chart-1: 165 107 0;
+  --chart-2: 153 153 204;
+  --chart-3: 102 102 153;
+  --chart-4: 211 170 0;
+  --chart-5: 196 196 0;
+  --radius: 0.625rem;
+  --sidebar: 251 251 251;
+  --sidebar-foreground: 37 37 37;
+  --sidebar-primary: 52 52 52;
+  --sidebar-primary-foreground: 251 251 251;
+  --sidebar-accent: 247 247 247;
+  --sidebar-accent-foreground: 52 52 52;
+  --sidebar-border: 235 235 235;
+  --sidebar-ring: 180 180 180;
+}
+
+.dark {
+  /* Dark mode colors also in RGB format */
+  --background: 37 37 37;
+  --foreground: 251 251 251;
+  --card: 37 37 37;
+  --card-foreground: 251 251 251;
+  --popover: 37 37 37;
+  --popover-foreground: 251 251 251;
+  --primary: 251 251 251;
+  --primary-foreground: 52 52 52;
+  --secondary: 69 69 69;
+  --secondary-foreground: 251 251 251;
+  --muted: 69 69 69;
+  --muted-foreground: 180 180 180;
+  --accent: 69 69 69;
+  --accent-foreground: 251 251 251;
+  --destructive: 101 36 36;
+  --destructive-foreground: 162 60 60;
+  --border: 69 69 69;
+  --input: 69 69 69;
+  --ring: 112 112 112;
+  --chart-1: 124 62 170;
+  --chart-2: 177 142 170;
+  --chart-3: 196 196 0;
+  --chart-4: 160 85 204;
+  --chart-5: 165 42 42;
+  --sidebar: 52 52 52;
+  --sidebar-foreground: 251 251 251;
+  --sidebar-primary: 124 62 170;
+  --sidebar-primary-foreground: 251 251 251;
+  --sidebar-accent: 69 69 69;
+  --sidebar-accent-foreground: 251 251 251;
+  --sidebar-border: 69 69 69;
+  --sidebar-ring: 112 112 112;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: rgb(var(--background) / <alpha-value>);
+  --color-foreground: rgb(var(--foreground) / <alpha-value>);
+  --color-card: rgb(var(--card) / <alpha-value>);
+  --color-card-foreground: rgb(var(--card-foreground) / <alpha-value>);
+  --color-popover: rgb(var(--popover) / <alpha-value>);
+  --color-popover-foreground: rgb(var(--popover-foreground) / <alpha-value>);
+  --color-primary: rgb(var(--primary) / <alpha-value>);
+  --color-primary-foreground: rgb(var(--primary-foreground) / <alpha-value>);
+  --color-secondary: rgb(var(--secondary) / <alpha-value>);
+  --color-secondary-foreground: rgb(var(--secondary-foreground) / <alpha-value>);
+  --color-muted: rgb(var(--muted) / <alpha-value>);
+  --color-muted-foreground: rgb(var(--muted-foreground) / <alpha-value>);
+  --color-accent: rgb(var(--accent) / <alpha-value>);
+  --color-accent-foreground: rgb(var(--accent-foreground) / <alpha-value>);
+  --color-destructive: rgb(var(--destructive) / <alpha-value>);
+  --color-destructive-foreground: rgb(var(--destructive-foreground) / <alpha-value>);
+  --color-border: rgb(var(--border) / <alpha-value>);
+  --color-input: rgb(var(--input) / <alpha-value>);
+  --color-ring: rgb(var(--ring) / <alpha-value>);
+  --color-chart-1: rgb(var(--chart-1) / <alpha-value>);
+  --color-chart-2: rgb(var(--chart-2) / <alpha-value>);
+  --color-chart-3: rgb(var(--chart-3) / <alpha-value>);
+  --color-chart-4: rgb(var(--chart-4) / <alpha-value>);
+  --color-chart-5: rgb(var(--chart-5) / <alpha-value>);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: rgb(var(--sidebar) / <alpha-value>);
+  --color-sidebar-foreground: rgb(var(--sidebar-foreground) / <alpha-value>);
+  --color-sidebar-primary: rgb(var(--sidebar-primary) / <alpha-value>);
+  --color-sidebar-primary-foreground: rgb(var(--sidebar-primary-foreground) / <alpha-value>);
+  --color-sidebar-accent: rgb(var(--sidebar-accent) / <alpha-value>);
+  --color-sidebar-accent-foreground: rgb(var(--sidebar-accent-foreground) / <alpha-value>);
+  --color-sidebar-border: rgb(var(--sidebar-border) / <alpha-value>);
+  --color-sidebar-ring: rgb(var(--sidebar-ring) / <alpha-value>);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Add custom styles for quiz form - improve input and button appearance */
+  input[type="text"],
+  input[type="password"],
+  input::placeholder {
+    font-family: inherit;
+  }
+  
+  button {
+    font-family: inherit;
+  }
+}

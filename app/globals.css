@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 249 247;
+    --foreground: 46 45 43;
+    --card: 255 255 255;
+    --card-foreground: 46 45 43;
+    --popover: 255 255 255;
+    --popover-foreground: 46 45 43;
+    --primary: 74 52 40;
+    --primary-foreground: 250 249 247;
+    --secondary: 242 241 239;
+    --secondary-foreground: 46 45 43;
+    --muted: 245 244 242;
+    --muted-foreground: 115 114 112;
+    --accent: 235 233 230;
+    --accent-foreground: 46 45 43;
+    --destructive: 220 38 38;
+    --destructive-foreground: 250 249 247;
+    --border: 229 228 226;
+    --input: 229 228 226;
+    --ring: 74 52 40;
+    --chart-1: 233 30 99;
+    --chart-2: 156 39 176;
+    --chart-3: 255 215 0;
+    --chart-4: 76 175 80;
+    --chart-5: 255 152 0;
+    --radius: 1rem;
+    --sidebar: 252 252 252;
+    --sidebar-foreground: 26 26 26;
+    --sidebar-primary: 43 43 43;
+    --sidebar-primary-foreground: 252 252 252;
+    --sidebar-accent: 247 247 247;
+    --sidebar-accent-foreground: 43 43 43;
+    --sidebar-border: 235 235 235;
+    --sidebar-ring: 181 181 181;
+    
+    --quiz-pink: 233 30 99;
+    --quiz-purple: 156 39 176;
+    --quiz-yellow: 255 215 0;
+    --quiz-green: 76 175 80;
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    --background: 26 26 26;
+    --foreground: 252 252 252;
+    --card: 26 26 26;
+    --card-foreground: 252 252 252;
+    --popover: 26 26 26;
+    --popover-foreground: 252 252 252;
+    --primary: 252 252 252;
+    --primary-foreground: 43 43 43;
+    --secondary: 61 61 61;
+    --secondary-foreground: 252 252 252;
+    --muted: 61 61 61;
+    --muted-foreground: 181 181 181;
+    --accent: 61 61 61;
+    --accent-foreground: 252 252 252;
+    --destructive: 127 29 29;
+    --destructive-foreground: 220 38 38;
+    --border: 61 61 61;
+    --input: 61 61 61;
+    --ring: 102 102 102;
+    --chart-1: 124 58 237;
+    --chart-2: 16 185 129;
+    --chart-3: 255 152 0;
+    --chart-4: 217 70 239;
+    --chart-5: 249 115 22;
+    --sidebar: 43 43 43;
+    --sidebar-foreground: 252 252 252;
+    --sidebar-primary: 124 58 237;
+    --sidebar-primary-foreground: 252 252 252;
+    --sidebar-accent: 61 61 61;
+    --sidebar-accent-foreground: 252 252 252;
+    --sidebar-border: 61 61 61;
+    --sidebar-ring: 102 102 102;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  body {
+    background-color: #0a1a3a;
+    color: rgb(var(--foreground));
+    font-family: var(--font-bench-nine), sans-serif;
+    /* Dark blue background with purple gradient - compatible with old browsers */
+    background: linear-gradient(135deg, #0a1a3a 0%, #1a2f5a 25%, #2d1b5e 50%, #1a3a5a 75%, #0a1a3a 100%);
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--ring) / 0.5);
+  outline-offset: 2px;
+}
+
+@keyframes moveStripes {
+  0% {
+    background-position: 0% 0%, 0% 0%;
+  }
+  100% {
+    background-position: 0% 0%, 100% 100%;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-10px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.btn-3d {
+  position: relative;
+  transition: all 75ms ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.btn-3d:hover {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Input and form element compatibility */
+input[type="text"],
+input[type="password"] {
+  background-color: #ffffff;
+  border: 1px solid #d0d0d0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  color: #333333;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: #999999;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+input::placeholder {
+  color: #999999;
+}
